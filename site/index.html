@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5ee">
+  <title>Учебные задачи · Study Task Tracker</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header><span class="logo"><i>✓</i>Study Task Tracker</span><time id="today"></time></header>
+  <main>
+    <section class="summary">
+      <div><p class="eyebrow">УЧЕБНЫЙ ПЛАН</p><h1>Учебные задачи</h1>
+      <p id="progress" aria-live="polite"></p></div>
+      <div class="ring" aria-hidden="true"><strong id="percent"></strong></div>
+    </section>
+    <form>
+      <label class="wide">Задача<input id="title" placeholder="Например, подготовиться к защите" maxlength="120" required></label>
+      <label>Предмет<input id="subject" placeholder="Необязательно" maxlength="45"></label>
+      <label>Срок<input id="due" type="date"></label>
+      <button class="add">＋ Добавить</button>
+    </form>
+    <nav aria-label="Фильтр задач">
+      <button data-filter="all" aria-pressed="true">Все</button>
+      <button data-filter="open" aria-pressed="false">В работе</button>
+      <button data-filter="done" aria-pressed="false">Готово</button>
+    </nav>
+    <p id="warning" role="alert"></p>
+    <ul></ul>
+    <div id="empty">
+      <svg viewBox="0 0 124 90" width="124" aria-hidden="true">
+        <circle cx="61" cy="48" r="41" fill="#e1eadc"/>
+        <g transform="rotate(-9 61 46)" stroke="#213e38" stroke-width="2.4" stroke-linecap="round">
+          <rect x="36" y="12" width="54" height="68" rx="6" fill="#ffc169"/>
+          <rect x="32" y="9" width="54" height="68" rx="5" fill="#fffef8"/>
+          <path d="M43 5v9M59 5v9M75 5v9M44 30h29M44 43h19M44 56h12"/>
+          <circle cx="79" cy="61" r="15" fill="#255347"/>
+          <path d="m72 61 5 5 9-10" fill="none" stroke="white"/>
+        </g><path d="m102 17 2 7 7 2-7 2-2 7-2-7-7-2 7-2Z" fill="#e88143"/>
+      </svg>
+      <h2></h2><p></p>
+    </div>
+    <div id="undo" hidden>Задача удалена <button>Вернуть</button></div>
+  </main>
+  <footer>Задачи хранятся только в этом браузере.</footer>
+</body>
+</html>
