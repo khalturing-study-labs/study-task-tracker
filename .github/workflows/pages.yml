@@ -1,0 +1,41 @@
+name: Study Tracker CI-CD
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: study-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    uses: ./.github/workflows/ci.yml
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Download tested site
+        uses: actions/download-artifact@v8
+        with:
+          name: drop
+          path: dist
+      - name: Verify commit
+        run: node -e "if (require('./dist/version.json').commit !== process.env.GITHUB_SHA) process.exit(1)"
+      - name: Package Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - name: Deploy to GitHub Pages
+        id: publish
+        uses: actions/deploy-pages@v4
