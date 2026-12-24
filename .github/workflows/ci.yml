@@ -1,0 +1,42 @@
+name: Study Tracker CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    name: Build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Check runner capabilities
+        run: node scripts/runner.mjs
+      - name: Run tests and save report
+        run: |
+          node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=results.xml
+      - name: Test report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results
+          path: results.xml
+          retention-days: 7
+      - name: Build site
+        run: node scripts/build.mjs
+      - name: Save build
+        uses: actions/upload-artifact@v7
+        with:
+          name: drop
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
